@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Sticky Notes Everywhere",
+  "version": "1.0",
+  "description": "Erstelle Notizen auf jeder Webseite, die dort bleiben.",
+  "permissions": [
+    "storage",
+    "contextMenus"
+  ],
+  "background": {
+    "service_worker": "assets/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["assets/content.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
+

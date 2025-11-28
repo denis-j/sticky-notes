@@ -1,0 +1,136 @@
+.sticky-note {
+  position: fixed;
+  width: 200px;
+  min-height: 150px;
+  padding: 0;
+  border-radius: 2px;
+  box-shadow: 2px 4px 10px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  z-index: 10000; /* Höher als SVG */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  animation: popIn 0.2s ease-out;
+  overflow: visible; /* Damit Color Picker rausragen kann */
+  border: 1px solid rgba(0,0,0,0.1);
+}
+
+.note-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 8px;
+  background-color: rgba(0,0,0,0.05);
+  cursor: move;
+  user-select: none;
+  height: 24px;
+}
+
+.drag-handle {
+  opacity: 0.5;
+  display: flex;
+  align-items: center;
+}
+
+.actions {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  color: #333;
+}
+
+.action-btn:hover {
+  opacity: 1;
+  background-color: rgba(0,0,0,0.1);
+}
+
+.delete-btn:hover {
+  background-color: rgba(255,0,0,0.1);
+  color: red;
+}
+
+/* Color Picker */
+.color-picker-container {
+  position: relative;
+}
+
+.color-picker {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 4px;
+  background: white;
+  padding: 4px;
+  border-radius: 4px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  display: flex;
+  gap: 4px;
+  z-index: 20000;
+  border: 1px solid #eee;
+}
+
+.color-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 1px solid rgba(0,0,0,0.1);
+}
+
+.color-swatch:hover {
+  transform: scale(1.2);
+}
+
+textarea {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background: transparent;
+  resize: none;
+  padding: 10px;
+  font-size: 14px;
+  line-height: 1.4;
+  outline: none;
+  font-family: inherit;
+  color: #333;
+  box-sizing: border-box;
+}
+
+textarea::placeholder {
+  color: rgba(0,0,0,0.4);
+}
+
+/* SVG Overlay für Pfeile */
+.arrows-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Klicks gehen durch */
+  z-index: 9000; /* Unter den Notizen */
+}
+
+.arrow-line {
+  stroke: rgba(0,0,0,0.8);
+  stroke-width: 2;
+  marker-end: url(#arrowhead);
+  filter: drop-shadow(1px 1px 2px rgba(255,255,255,0.8));
+}
+
+@keyframes popIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
